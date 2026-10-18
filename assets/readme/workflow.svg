@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="190" viewBox="0 0 1200 190"
+     role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">一条命令走完的四步</title>
+  <desc id="flow-desc">四步流水线：盘点（识别标题层级与脚注来源）→ XML 手术（字体、行距、脚注编号、页脚页码）→ 20 项验证（退出码非 0 不交付）→ 交付（新 docx 加识别统计与引证缺口清单）。全部脚本化，可反复重跑，源文件只读。</desc>
+
+  <defs>
+    <style>
+      .mono { font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace; }
+      .song { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, STSong, serif; }
+      .hei  { font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", SimHei, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="190" rx="20" fill="#F7F4EC"/>
+
+  <!-- 01 盘点 -->
+  <g>
+    <rect x="48" y="36" width="231" height="96" rx="12" fill="#FFFCF5" stroke="#DCD4C2" stroke-width="1"/>
+    <text x="68" y="62" class="mono" font-size="14" letter-spacing="1.5" fill="#B23529">01</text>
+    <text x="68" y="90" class="hei" font-size="22" font-weight="700" fill="#1F1B16">盘点</text>
+    <text x="68" y="116" class="mono" font-size="16" fill="#6B6357">识别层级 · 判定脚注来源</text>
+  </g>
+  <line x1="287" y1="84" x2="325" y2="84" stroke="#B23529" stroke-width="2"/>
+  <polygon points="325,79 337,84 325,89" fill="#B23529"/>
+
+  <!-- 02 手术 -->
+  <g>
+    <rect x="339" y="36" width="231" height="96" rx="12" fill="#FFFCF5" stroke="#DCD4C2" stroke-width="1"/>
+    <text x="359" y="62" class="mono" font-size="14" letter-spacing="1.5" fill="#B23529">02</text>
+    <text x="359" y="90" class="hei" font-size="22" font-weight="700" fill="#1F1B16">XML 手术</text>
+    <text x="359" y="116" class="mono" font-size="16" fill="#6B6357">字体/行距/脚注/页码</text>
+  </g>
+  <line x1="578" y1="84" x2="616" y2="84" stroke="#B23529" stroke-width="2"/>
+  <polygon points="616,79 628,84 616,89" fill="#B23529"/>
+
+  <!-- 03 验证 -->
+  <g>
+    <rect x="630" y="36" width="231" height="96" rx="12" fill="#FFFCF5" stroke="#DCD4C2" stroke-width="1"/>
+    <text x="650" y="62" class="mono" font-size="14" letter-spacing="1.5" fill="#B23529">03</text>
+    <text x="650" y="90" class="hei" font-size="22" font-weight="700" fill="#1F1B16">20 项验证</text>
+    <text x="650" y="116" class="mono" font-size="16" fill="#6B6357">非 0 退出码即不交付</text>
+  </g>
+  <line x1="869" y1="84" x2="907" y2="84" stroke="#B23529" stroke-width="2"/>
+  <polygon points="907,79 919,84 907,89" fill="#B23529"/>
+
+  <!-- 04 交付 -->
+  <g>
+    <rect x="921" y="36" width="231" height="96" rx="12" fill="#FFFCF5" stroke="#DCD4C2" stroke-width="1"/>
+    <text x="941" y="62" class="mono" font-size="14" letter-spacing="1.5" fill="#B23529">04</text>
+    <text x="941" y="90" class="hei" font-size="22" font-weight="700" fill="#1F1B16">交付</text>
+    <text x="941" y="116" class="mono" font-size="16" fill="#6B6357">新文件 + 缺口清单</text>
+  </g>
+
+  <text x="600" y="166" class="mono" font-size="15" text-anchor="middle" fill="#6B6357">纯 Python 标准库 · 失败即报错 · 可反复重跑 · 源文件始终只读</text>
+</svg>

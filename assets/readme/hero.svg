@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="470" viewBox="0 0 1200 470"
+     role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Historical-Research-Format</title>
+  <desc id="hero-desc">左侧是 Word 原稿页面：字体混杂、无缩进、单倍行距、正文内 [n] 夹注；中间三行朱笔标注写明改写动作（夹注转真脚注、字体字号行距缩进、补页脚页码）；右侧是原位改造后的《历史研究》版式页面：黑体三号标题、楷体关键词、宋体正文首行缩进、当页下①脚注与居中页码。图中论文与引证均为合成样例。</desc>
+
+  <defs>
+    <style>
+      .mono { font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace; }
+      .song { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, STSong, serif; }
+      .hei  { font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", SimHei, sans-serif; }
+      .kai  { font-family: "Kaiti SC", KaiTi, STKaiti, "Noto Serif SC", "Songti SC", serif; }
+      .lat  { font-family: "Times New Roman", "Nimbus Roman No9 L", Times, serif; }
+    </style>
+    <filter id="page-lift" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="7" flood-color="#1F1B16" flood-opacity="0.13"/>
+    </filter>
+  </defs>
+
+  <!-- 纸面 + 版框 -->
+  <rect width="1200" height="470" rx="26" fill="#F7F4EC"/>
+  <rect x="20" y="20" width="1160" height="430" rx="16" fill="none" stroke="#E3DBC9" stroke-width="1"/>
+
+  <!-- 标题区 -->
+  <text x="56" y="64" class="mono" font-size="16" letter-spacing="2" fill="#B23529">AGENT SKILL · WORD 稿件原位排版</text>
+  <text x="56" y="112" class="mono" font-size="46" font-weight="700" fill="#1F1B16">Historical-Research-Format</text>
+  <text x="56" y="150" class="hei" font-size="23" fill="#1F1B16" fill-opacity="0.86">把写好的 docx 原位排成《历史研究》版式：内容一字不改，只换版面</text>
+
+  <text x="1144" y="66" class="mono" font-size="16" text-anchor="end" fill="#6B6357"><tspan fill="#A39A89">输入</tspan> 源 docx · 只读</text>
+  <text x="1144" y="92" class="mono" font-size="16" text-anchor="end" fill="#6B6357"><tspan fill="#A39A89">输出</tspan> 新文件 · 仅标准库</text>
+
+  <line x1="56" y1="172" x2="1144" y2="172" stroke="#DCD4C2" stroke-width="1"/>
+
+  <text x="56" y="196" class="mono" font-size="14" letter-spacing="1.5" fill="#A39A89">WORD 原稿 · 未改动</text>
+  <text x="744" y="196" class="mono" font-size="14" letter-spacing="1.5" fill="#A39A89">《历史研究》版式 · 输出 · 合成样例</text>
+
+  <!-- 左：Word 原稿（字体混杂、无缩进、单倍行距、夹注） -->
+  <g>
+    <rect x="56" y="212" width="400" height="170" rx="4" fill="#FFFCF5" stroke="#D9D1BF" stroke-width="1"/>
+    <text x="76" y="238" class="hei" font-size="18" fill="#1F1B16">清季江南市镇的赋役与秩序</text>
+    <text x="76" y="262" class="hei" font-size="17" fill="#1F1B16">沙田丈量与升科牵动地方赋役秩序<tspan fill="#B23529">[1]</tspan></text>
+    <text x="76" y="283" class="song" font-size="17" fill="#1F1B16">既有研究多关注制度条文<tspan fill="#B23529">[2]</tspan></text>
+    <text x="76" y="304" class="hei" font-size="17" fill="#1F1B16">而忽略其在运作中的变形</text>
+    <text x="76" y="325" class="song" font-size="17" fill="#1F1B16">本文以讼档与族谱互证<tspan fill="#B23529">[3]</tspan></text>
+  </g>
+
+  <!-- 中：朱笔批注（改写动作） -->
+  <g>
+    <text x="690" y="252" class="kai" font-size="17" font-weight="500" text-anchor="end" fill="#B23529">夹注 [n] 转真脚注</text>
+    <line x1="698" y1="247" x2="726" y2="247" stroke="#B23529" stroke-width="2"/>
+    <polygon points="726,242 738,247 726,252" fill="#B23529"/>
+
+    <text x="690" y="298" class="kai" font-size="17" font-weight="500" text-anchor="end" fill="#B23529">字体字号 · 行距缩进</text>
+    <line x1="698" y1="293" x2="726" y2="293" stroke="#B23529" stroke-width="2"/>
+    <polygon points="726,288 738,293 726,298" fill="#B23529"/>
+
+    <text x="690" y="344" class="kai" font-size="17" font-weight="500" text-anchor="end" fill="#B23529">补页脚居中页码</text>
+    <line x1="698" y1="339" x2="726" y2="339" stroke="#B23529" stroke-width="2"/>
+    <polygon points="726,334 738,339 726,344" fill="#B23529"/>
+  </g>
+
+  <!-- 右：原位改造后的期刊版式 -->
+  <g filter="url(#page-lift)">
+    <rect x="744" y="212" width="400" height="170" rx="4" fill="#FFFCF5" stroke="#D9D1BF" stroke-width="1"/>
+  </g>
+  <g>
+    <text x="944" y="240" class="hei" font-size="22" font-weight="700" text-anchor="middle" fill="#1F1B16">清季江南市镇的赋役与秩序</text>
+    <text x="768" y="268" class="kai" font-size="17" font-weight="500" fill="#1F1B16"><tspan fill="#6B6357">关键词：</tspan>沙田；赋役；讼档</text>
+    <text x="800" y="298" class="song" font-size="17" fill="#1F1B16">沙田丈量与升科牵动地方赋役秩序。<tspan font-size="11" dy="-4" fill="#B23529">①</tspan></text>
+    <text x="768" y="324" class="song" font-size="17" fill="#1F1B16">既有研究多关注制度条文。</text>
+    <line x1="768" y1="338" x2="1024" y2="338" stroke="#D9D1BF" stroke-width="1"/>
+    <text x="768" y="354" class="song" font-size="13" fill="#1F1B16"><tspan fill="#B23529">①</tspan> 李中清：《江南市镇赋役》，中华书局，第 45 页。</text>
+    <text x="944" y="378" class="lat" font-size="12" text-anchor="middle" fill="#B0A896">12</text>
+  </g>
+
+  <!-- 图注 -->
+  <text x="56" y="402" class="mono" font-size="14" fill="#6B6357">字体混杂 · 无缩进 · 单倍行距 · [n] 夹注</text>
+  <text x="744" y="402" class="mono" font-size="14" fill="#6B6357">宋体/TNR · 缩进 2 字符 · 1.5 倍行距 · ①当页下脚注</text>
+
+  <!-- 页脚 -->
+  <text x="56" y="432" class="mono" font-size="14" fill="#6B6357">图片、表格、批注、修订全部原样保留</text>
+  <rect x="698" y="412" width="446" height="34" rx="17" fill="#FFFCF5" stroke="#DCD4C2" stroke-width="1"/>
+  <text x="921" y="432" class="mono" font-size="15" text-anchor="middle" fill="#1F1B16">npx skills add Haoo-7/Historical-Research-Format</text>
+</svg>
