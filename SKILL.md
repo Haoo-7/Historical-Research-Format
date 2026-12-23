@@ -1,6 +1,8 @@
 ---
 name: historical-research-format
-description: 把写好的 docx（Word 原生稿件）原位改造成《历史研究》期刊格式：自动识别标题/摘要/各级标题，统一字体行距缩进，脚注规范为当页下①编号每页重排，补页脚页码，正文 [n] 夹注可转真脚注；内容原样保留（图片表格不动）、不修改源文件。当用户要求"把这篇 word 稿子排成《历史研究》格式"、"按期刊格式规范这篇 docx"、"原文件转成历史研究格式"时使用。不用于：Markdown 源的论文转换（走 md2docx-historypaper-skill）、docx/PDF 转 md、非论文文档排版、编辑 docx 的局部内容。
+description: 把写好的 docx（Word/WPS 原生稿件，单篇或整组参会论文合册）原位改造成《历史研究》期刊格式：自动识别标题/摘要/各级标题，统一字体行距缩进，脚注规范为当页下①编号每页重排，补页脚页码，正文 [n] 夹注可转真脚注；支持按原文保留楷体引文及通过甄别清单将真正的文献直引设为楷体（不误改术语/地名/栏目名/回指词等非引文双引号词）；支持多篇合册装帧（封面/封底/超链接目录/奇偶页眉/三线表）与 OOXML 包级严格校验；内容原样保留（图片表格不动）、不修改源文件。当用户要求"把这篇 word 稿子排成《历史研究》格式"、"按期刊格式规范这篇 docx"、"原文件转成历史研究格式"、"把引文改成楷体"或"多篇参会稿合册排版"时使用。不用于：Markdown 源的论文转换（走 md2docx-historypaper-skill）、docx/PDF 转 md、非论文文档排版、编辑 docx 的局部内容。
+metadata:
+  version: "1.1.0"
 agent_created: true
 ---
 
@@ -34,11 +36,31 @@ agent_created: true
 
 ```text
 <python> <skill-dir>/scripts/verify_docx.py <输出.docx> --expect-footnotes N --expect-images N --expect-tables N
+<python> <skill-dir>/scripts/strict_check_docx.py <输出.docx>
 ```
 
-N 用第 1 步盘点的真实数字。退出码非 0 逐项修完再交付。排查先读 `references/pitfalls.md`（OOXML 手术顺序、页脚三件套、夹注识别边界等实测坑）。
+N 用第 1 步盘点的真实数字。退出码非 0 逐项修完再交付。`strict_check_docx.py` 额外拦截 Microsoft Word 严格校验但 LibreOffice/WPS 常放行的问题（`docProps/core.xml` 重复 `<dc:title>`、`CT_PPr`/`CT_RPr`/`CT_SectPr` 子元素顺序违规、缺失 `xmlns:r` 等非良构 XML）。排查先读 `references/pitfalls.md`。
 
-### 3. 交付与回报
+### 3. 真引文改楷体（可选，按需对单篇或终稿执行）
+
+**核心规则：真正的引文需要楷体，并非所有双引号内的词都需要楷体。**
+
+- **改楷体**：文献、档案、方志、调查报告、公文条款、学者原话等直接引文（引号内文字设为标准 `楷体`，外层 `“` `”` 弯引号保持宋体，避免楷体弯引号间距过宽）。
+- **保持宋体（不改楷体）**：街区/地名、行话术语、专名、表格或名册表头栏目名、简短评价词或结语回指词。
+
+严禁用正则将所有双引号批量改楷体，须先导出候选列表再人工/Agent 甄别：
+
+```text
+<python> <skill-dir>/scripts/apply_kaiti_quotes.py --src <稿.docx> --list-quotes --json-out quotes_raw.json
+<python> <skill-dir>/scripts/apply_kaiti_quotes.py --src <稿.docx> --out <稿_引文楷体.docx> --quotes quotes_verified.json
+<python> <skill-dir>/scripts/strict_check_docx.py <稿_引文楷体.docx>
+```
+
+### 4. 多篇合册流水线（进阶，来自 history-forum-format）
+
+仓库同时附带完整论坛论文集合册工具（需 Windows + Word COM）：`prep_collection.py` → `merge_collection.ps1` → `format_collection.py`（封面/封底/同节超链接目录与凡例/双面补白/奇偶页眉/三线表与浮动图重排/`SEQ` 与孤立 `REF` 冻结）→ `preview_toc.py` + `export_preview_pdf.ps1` → `word_finalize.ps1` → `verify_collection.py` + `strict_check_docx.py`。
+
+### 5. 交付与回报
 
 `present_files` 交付输出 docx。回复必须包含：① 识别与重排统计（标题/摘要/各级标题/正文段数）② 脚注路径与转换数 ③ **引证缺口清单**——逐条列出缺页码、格式明显不符《历史研究》规定的脚注（脚本不管补页，补不了就列出来交用户，禁止编造）④ 需人工确认项：源文件带页眉、通篇无脚注、夹注未能转换等。
 

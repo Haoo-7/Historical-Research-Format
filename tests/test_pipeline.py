@@ -167,7 +167,8 @@ class TestFormat(unittest.TestCase):
         self.assertIn("张峰", fn)  # 脚注原文保留
         self.assertIn("decimalEnclosedCircle", doc)
         self.assertNotIn("rIdFtrOld", doc)  # 旧页脚引用已替换
-        self.assertIn("PAGE", z.read("word/footer_lsyj.xml").decode("utf-8"))
+        footers = [n for n in z.namelist() if n.startswith("word/footer") and n.endswith(".xml")]
+        self.assertTrue(any("PAGE" in z.read(n).decode("utf-8") for n in footers))
         # 源文件未被修改
         zsrc = zipfile.ZipFile(src)
         self.assertEqual(zsrc.read("word/document.xml").decode("utf-8").count('w:ascii="SimSun"') > 0, True)

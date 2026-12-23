@@ -69,11 +69,23 @@ python3 scripts/verify_docx.py 稿子_历史研究格式.docx --expect-footnotes
 - **格式参数**：默认实现《历史研究》/《史星》审稿自检表体系，完整参数表见 `references/format-spec.md`。换目标期刊时改 `scripts/format_docx.py` 顶部常量区（集中在一处），或把该刊格式要求交给 Agent 重设。
 - 无需密钥、无需初始化、不联网。
 
+## v1.1.0 新增（2026-12）
+
+- **真引文改楷体（`scripts/apply_kaiti_quotes.py`）**：严格区分「**真正的文献/档案直引**」（改 `楷体`，外层 `“` `”` 保持宋体，避免弯引号留白过宽）与「**非引文的双引号词**」（术语、行话、街区地名、表头栏目名、简短评价词与回指词，保持宋体）；提供 `--list-quotes` 导出上下文供甄别 + `--quotes <json>` 原位修改并强制断言全文文字与脚注引用 100% 一致。
+- **OOXML 严格包级校验（`scripts/strict_check_docx.py`）**：拦截 Microsoft Word 严格校验但 LibreOffice/WPS 常放行的 `docProps/core.xml` 重复 `<dc:title>`、`CT_PPr`/`CT_RPr`/`CT_SectPr` 子元素顺序违规、缺失 `xmlns:r` 与脚注 `refs/ids` 不一致。
+- **缺陷修复（`scripts/format_docx.py`）**：
+  - 修复 `<w:pPr>` 子元素顺序缺陷（旧版 `jc + keepNext + spacing + ind` 违反 `CT_PPr` schema，现严格按 `keepNext → numPr/pBdr/shd/tabs → spacing → ind → jc → sectPr` 输出）；
+  - 修复源稿 `<w:document>` 未声明 `xmlns:r` 时写入 `headerReference`/`footerReference` 导致非良构 XML 的问题；
+  - 集成原稿楷体引文继承保留与 WPS `w:id="0"` 脚注兼容。
+- **合册完整流水线**：并入 `history-forum-format` 的多篇论文合册工具链（`prep_collection.py`、`merge_collection.ps1`、`format_collection.py`、`preview_toc.py`、`export_preview_pdf.ps1`、`word_finalize.ps1`、`verify_collection.py`），支持满版封面/封底、超链接点线目录+凡例同节、双面印刷补白、奇偶页眉与三线表/浮动图规范化。
+
 ## 验证与排查
 
 ```bash
-<python> tests/test_pipeline.py          # 离线回归：真脚注路径 + 夹注转换路径 + 内容保全
+<python> tests/test_pipeline.py          # 离线回归：原有单篇双路径 fixture
+<python> tests/test_format.py            # 离线回归：单篇/WPS/楷体引文/合册/真引文补标/严格校验
 <python> scripts/verify_docx.py <docx> --expect-footnotes N --expect-images N --expect-tables N
+<python> scripts/strict_check_docx.py <docx>
 ```
 
 `tests/` 不依赖编辑器、不联网，装了 Python 就能跑。排查先读 `references/pitfalls.md`（OOXML 手术的实测坑与验证清单）。
@@ -108,9 +120,12 @@ python3 scripts/verify_docx.py 稿子_历史研究格式.docx --expect-footnotes
 | 文件 | 作用 |
 |---|---|
 | `SKILL.md` | Agent 执行主流程（触发词在 description 里） |
-| `scripts/format_docx.py` | 原位改造：盘点 + 识别 + XML 手术 + 夹注转脚注 |
-| `scripts/verify_docx.py` | 交付前验证（退出码非 0 即有问题） |
-| `tests/test_pipeline.py` | 离线回归测试（双路径 fixture） |
+| `scripts/format_docx.py` | 原位改造：盘点 + 识别 + XML 手术 + 夹注转脚注 + 楷体引文保留 |
+| `scripts/apply_kaiti_quotes.py` | 真引文改楷体（`--list-quotes` 导出候选 / `--quotes` 原位改字号字体且不改内容） |
+| `scripts/verify_docx.py` | 交付前格式验证（退出码非 0 即有问题） |
+| `scripts/strict_check_docx.py` | OOXML 包级严格校验（`core.xml` 单例、子元素顺序、良构性与脚注对应） |
+| `scripts/prep_collection.py` 等 | 论坛论文集合册流水线（需 Windows + Word COM） |
+| `tests/test_pipeline.py` / `tests/test_format.py` | 离线回归测试 |
 | `references/format-spec.md` | 《历史研究》格式与注释体例参数表 |
 | `references/pitfalls.md` | OOXML 手术踩坑与验证清单 |
 | `assets/readme/hero@2x.png`<br>`assets/readme/scope@2x.png`<br>`assets/readme/workflow@2x.png` | README 实际引用的配图（2 倍图，跨平台渲染一致） |
