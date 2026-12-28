@@ -5,9 +5,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Haoo-7/Historical-Research-Format/releases"><img src="https://img.shields.io/github/v/release/Haoo-7/Historical-Research-Format?label=%E7%89%88%E6%9C%AC&color=9e2a2b&labelColor=454545&style=flat" alt="版本"></a> <img src="https://img.shields.io/badge/%E8%BE%93%E5%85%A5%E6%A0%BC%E5%BC%8F-Word%20%C2%B7%20WPS%20%28.docx%29-9e2a2b?style=flat&labelColor=454545" alt="输入格式: Word · WPS (.docx)"> <img src="https://img.shields.io/badge/Python-3.10%2B-9e2a2b?style=flat&labelColor=454545" alt="Python: 3.10+">
+  <a href="https://github.com/Haoo-7/Historical-Research-Format/releases"><img src="https://img.shields.io/github/v/release/Haoo-7/Historical-Research-Format?label=%E7%89%88%E6%9C%AC&color=047857&labelColor=454545&style=flat" alt="版本"></a> <img src="https://img.shields.io/badge/%E8%BE%93%E5%85%A5%E6%A0%BC%E5%BC%8F-Word%20%C2%B7%20WPS%20%28.docx%29-0e7490?style=flat&labelColor=454545" alt="输入格式: Word · WPS (.docx)"> <img src="https://img.shields.io/badge/Python-3.10%2B-c2410c?style=flat&labelColor=454545" alt="Python: 3.10+">
   <br>
-  <img src="https://img.shields.io/badge/%E6%9C%9F%E5%88%8A%E8%A7%84%E8%8C%83-%E3%80%8A%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6%E3%80%8B%20%C2%B7%20%E3%80%8A%E5%8F%B2%E6%98%9F%E3%80%8B-9e2a2b?style=flat&labelColor=454545" alt="期刊规范: 《历史研究》 · 《史星》"> <img src="https://img.shields.io/badge/%E8%84%9A%E6%B3%A8-%E2%91%A0%20%E7%BC%96%E5%8F%B7%E6%AF%8F%E9%A1%B5%E9%87%8D%E6%8E%92-9e2a2b?style=flat&labelColor=454545" alt="脚注: ① 编号每页重排"> <a href="https://github.com/Haoo-7/Historical-Research-Format/blob/main/LICENSE"><img src="https://img.shields.io/badge/MIT-9e2a2b?style=flat" alt="MIT"></a>
+  <img src="https://img.shields.io/badge/%E6%9C%9F%E5%88%8A%E8%A7%84%E8%8C%83-%E3%80%8A%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6%E3%80%8B%20%C2%B7%20%E3%80%8A%E5%8F%B2%E6%98%9F%E3%80%8B-be123c?style=flat&labelColor=454545" alt="期刊规范: 《历史研究》 · 《史星》"> <img src="https://img.shields.io/badge/%E8%84%9A%E6%B3%A8-%E2%91%A0%20%E7%BC%96%E5%8F%B7%E6%AF%8F%E9%A1%B5%E9%87%8D%E6%8E%92-0e7490?style=flat&labelColor=454545" alt="脚注: ① 编号每页重排"> <a href="https://github.com/Haoo-7/Historical-Research-Format/blob/main/LICENSE"><img src="https://img.shields.io/badge/MIT-a16207?style=flat" alt="MIT"></a>
 </p>
 
 把写好的 docx（Word / WPS 原生稿件）**原位改造**成《历史研究》期刊格式：原文一字不改，只换版面。
